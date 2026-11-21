@@ -238,6 +238,10 @@ p { color: var(--text-dim); line-height: 1.55; }
 }
 .guide-toggle-btn:hover { border-color: var(--amber-dim); color: var(--text); }
 
+/* subtle link out to the 3D tympanic membrane model, styled like the landmark buttons */
+.model-link { text-align: center; margin: 4px 0 0; }
+.model-link .guide-toggle-btn { display: inline-block; margin-top: 0; text-decoration: none; }
+
 /* Floats as a freely draggable window (position set via JS on open / drag),
    independent of page scroll and flex layout, so it can be moved and
    resized large enough for the labelled text to be readable. */
