@@ -34,6 +34,11 @@
       "id": "case_co_1ziyqa",
       "title": "PTF01 – Occluded bone",
       "difficulty": "intermediate"
+    },
+    {
+      "id": "case_ptf-02-nowhere-to-hide_kmnhs9",
+      "title": "PTF-02 \"Nowhere to Hide\"",
+      "difficulty": "beginner"
     }
   ]
 }
