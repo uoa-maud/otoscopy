@@ -40,6 +40,17 @@
       ],
       "uploadedAt": "2026-08-25T09:06:43.984Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_icgzz0",
+      "ear": "left",
+      "path": "data/library/left/img_icgzz0.png",
+      "tags": [
+        "chl",
+        "ome"
+      ],
+      "uploadedAt": "2026-12-07T22:56:51.773Z",
+      "uploadedBy": "admin"
     }
   ]
 }
