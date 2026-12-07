@@ -74,6 +74,20 @@
       ],
       "uploadedAt": "2026-12-07T23:02:49.234Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_f6gqid",
+      "ear": "right",
+      "path": "data/library/right/img_f6gqid.png",
+      "tags": [
+        "erythema",
+        "mild",
+        "non-occluding",
+        "retraction",
+        "pars scarring"
+      ],
+      "uploadedAt": "2026-12-07T23:02:54.872Z",
+      "uploadedBy": "admin"
     }
   ]
 }
