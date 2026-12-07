@@ -13,7 +13,17 @@ const state = {
   tagFilter: { left: new Set(), right: new Set() },
   searchText: { left: "", right: "" },
   editingCaseId: null,
+  busy: false,
+  // Data URLs of images uploaded in this session, shown as thumbnails until
+  // GitHub Pages has deployed the new files.
+  localPreviews: {},
 };
+
+// Upload limits: the Worker -> GitHub path fails at around 1 MB, so larger or
+// oversized images are re-encoded as JPEG before upload (as case-maker does).
+const MAX_UPLOAD_BYTES = 900 * 1024;
+const MAX_DIMENSION = 1600;
+const PAGES_DELAY_NOTE = "New files go live on the site in about a minute — no need to save again.";
 
 async function boot() {
   if (state.password) {
@@ -50,8 +60,8 @@ async function enterAdmin() {
 
   try {
     const [library, caseIndex] = await Promise.all([
-      Api.getLibraryIndex(),
-      Api.getCaseIndex(),
+      Api.getLibraryIndex({ fresh: true }),
+      Api.getCaseIndex({ fresh: true }),
     ]);
     state.library = library;
     state.caseIndex = caseIndex;
@@ -152,7 +162,7 @@ function renderLibraryManage() {
     const item = document.createElement("div");
     item.className = "library-manage-item";
     item.innerHTML = `
-      <div class="scope-frame thumb"><img src="${img.path}" alt="${escapeHtml(img.tags.join(', '))}" /></div>
+      <div class="scope-frame thumb">${thumbHtml(img)}</div>
       <div class="tags">${escapeHtml(img.ear)}${img.tags.length ? " · " + escapeHtml(img.tags.map((t) => "#" + t).join(" ")) : ""}</div>
       <button type="button" class="secondary delete-btn" data-delete-image="${escapeHtml(img.id)}">Delete</button>
     `;
@@ -240,7 +250,7 @@ function renderLibraryGrid(ear) {
     if (state.selection[ear]?.mode === "library" && state.selection[ear]?.imageId === img.id) {
       frame.classList.add("selected");
     }
-    frame.innerHTML = `<img src="${img.path}" alt="${escapeHtml(img.tags.join(', '))}" />`;
+    frame.innerHTML = thumbHtml(img);
     frame.addEventListener("click", () => {
       state.selection[ear] = { mode: "library", imageId: img.id };
       renderLibraryGrid(ear);
@@ -297,24 +307,34 @@ async function handleUploadImage(ear) {
     .map((t) => t.trim().toLowerCase().replace(/^#/, ""))
     .filter(Boolean);
 
-  const dataUrl = await fileToDataUrl(sel.file);
-  setStatus("case-status", `Uploading ${ear} image…`, "");
+  let prepared;
+  try {
+    setStatus("case-status", `Preparing ${ear} image…`, "");
+    prepared = await prepareImage(sel.file);
+  } catch (err) {
+    setStatus("case-status", `Couldn't read the ${ear} image: ${err.message}`, "err");
+    return false;
+  }
+  setStatus("case-status", `Uploading ${ear} image (${Math.round(prepared.bytes / 1024)} KB)…`, "");
 
   try {
     const result = await Api.uploadImage(state.password, {
       ear,
       tags,
-      filename: sel.file.name,
-      dataUrl,
+      filename: prepared.filename,
+      dataUrl: prepared.dataUrl,
     });
     // Merge into local library state so it's immediately pickable
+    state.localPreviews[result.image.id] = prepared.dataUrl;
     state.library.images.push(result.image);
     state.selection[ear] = { mode: "library", imageId: result.image.id };
     renderPicker(ear);
     setStatus("case-status", `${capitalize(ear)} image uploaded and added to the library.`, "ok");
+    return true;
   } catch (err) {
-    if (handleAuthError(err)) return;
-    setStatus("case-status", `Upload failed: ${err.message}`, "err");
+    if (handleAuthError(err)) return false;
+    setStatus("case-status", `Upload of the ${ear} image failed: ${err.message}`, "err");
+    return false;
   }
 }
 
@@ -332,19 +352,89 @@ async function handleStandaloneUpload(e) {
     .map((t) => t.trim().toLowerCase().replace(/^#/, ""))
     .filter(Boolean);
 
-  const dataUrl = await fileToDataUrl(file);
-  setStatus("library-upload-status", "Uploading…", "");
+  if (state.busy) return;
+  const btn = e.submitter || document.querySelector("#library-upload-form button[type=submit]");
+  setBusy(true, btn);
   try {
-    const result = await Api.uploadImage(state.password, { ear, tags, filename: file.name, dataUrl });
+    setStatus("library-upload-status", "Preparing image…", "");
+    const prepared = await prepareImage(file);
+    setStatus("library-upload-status", `Uploading (${Math.round(prepared.bytes / 1024)} KB)…`, "");
+    const result = await Api.uploadImage(state.password, { ear, tags, filename: prepared.filename, dataUrl: prepared.dataUrl });
+    state.localPreviews[result.image.id] = prepared.dataUrl;
     state.library.images.push(result.image);
     renderPickers();
     renderLibraryManage();
     document.getElementById("library-upload-form").reset();
-    setStatus("library-upload-status", "Image added to the library.", "ok");
+    setStatus("library-upload-status", `Image added to the library. ${PAGES_DELAY_NOTE}`, "ok");
   } catch (err) {
     if (handleAuthError(err)) return;
     setStatus("library-upload-status", `Upload failed: ${err.message}`, "err");
+  } finally {
+    setBusy(false, btn);
   }
+}
+
+// Re-encode as JPEG when the file is too big, too large in pixels, or not a
+// common web format; otherwise send it unchanged.
+async function prepareImage(file) {
+  const original = await fileToDataUrl(file);
+  const img = await loadImage(original);
+  const okType = ["image/jpeg", "image/png", "image/webp"].includes(file.type);
+  const longest = Math.max(img.naturalWidth, img.naturalHeight);
+  if (okType && file.size <= MAX_UPLOAD_BYTES && longest <= MAX_DIMENSION) {
+    return { dataUrl: original, bytes: file.size, filename: file.name };
+  }
+  const scale = Math.min(1, MAX_DIMENSION / longest);
+  const canvas = document.createElement("canvas");
+  canvas.width = Math.round(img.naturalWidth * scale);
+  canvas.height = Math.round(img.naturalHeight * scale);
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#000"; // flatten any transparency
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+  let dataUrl = "";
+  for (const q of [0.9, 0.82, 0.74, 0.66, 0.58, 0.5]) {
+    dataUrl = canvas.toDataURL("image/jpeg", q);
+    if (dataUrlBytes(dataUrl) <= MAX_UPLOAD_BYTES) break;
+  }
+  const bytes = dataUrlBytes(dataUrl);
+  if (bytes > MAX_UPLOAD_BYTES) throw new Error("image is still over 900 KB after compressing — try a smaller image");
+  const filename = (file.name || "image").replace(/\.[^.]+$/, "") + ".jpg";
+  return { dataUrl, bytes, filename };
+}
+
+function loadImage(src) {
+  return new Promise((resolve, reject) => {
+    const img = new Image();
+    img.onload = () => resolve(img);
+    img.onerror = () => reject(new Error("not a readable image"));
+    img.src = src;
+  });
+}
+
+function dataUrlBytes(dataUrl) {
+  const b64 = dataUrl.slice(dataUrl.indexOf(",") + 1);
+  return Math.floor(b64.length * 3 / 4) - (b64.endsWith("==") ? 2 : b64.endsWith("=") ? 1 : 0);
+}
+
+// Thumbnail: this session's local copy if we just uploaded it, else the Pages
+// copy, falling back to the repo's raw file while Pages is still deploying.
+function thumbHtml(img) {
+  const alt = escapeHtml(img.tags.join(", "));
+  const local = state.localPreviews[img.id];
+  if (local) return `<img src="${local}" alt="${alt}" />`;
+  const raw = escapeHtml(Api.rawUrl(img.path));
+  return `<img src="${escapeHtml(img.path)}" alt="${alt}" onerror="this.onerror=null;this.src='${raw}'" />`;
+}
+
+// Disable the submit buttons while a save is running, so a second click can't
+// create a duplicate case or image.
+function setBusy(on, btn) {
+  state.busy = on;
+  document.querySelectorAll("#case-submit-btn, #library-upload-form button[type=submit]").forEach((b) => {
+    b.disabled = on;
+  });
+  if (btn) btn.setAttribute("aria-busy", on ? "true" : "false");
 }
 
 function fileToDataUrl(file) {
@@ -371,10 +461,21 @@ async function handleCreateCase(e) {
     return;
   }
 
+  if (state.busy) return;
+  setBusy(true);
+  try {
+    await saveCase(title, difficulty, description, findings);
+  } finally {
+    setBusy(false);
+  }
+}
+
+async function saveCase(title, difficulty, description, findings) {
   // If either side is a pending upload, push it to the library first.
   for (const ear of ["left", "right"]) {
     if (state.selection[ear]?.mode === "upload") {
-      await handleUploadImage(ear);
+      const ok = await handleUploadImage(ear);
+      if (!ok) return; // the error is already shown; don't create a half case
     }
   }
 
@@ -414,7 +515,7 @@ async function handleCreateCase(e) {
     document.getElementById("new-case-share-url").value = shareUrl.toString();
     document.getElementById("new-case-share").classList.remove("hidden");
 
-    setStatus("case-status", isEdit ? "Case updated." : "Case created.", "ok");
+    setStatus("case-status", `${isEdit ? "Case updated." : "Case created."} ${PAGES_DELAY_NOTE}`, "ok");
     cancelEditCase();
   } catch (err) {
     if (handleAuthError(err)) return;
