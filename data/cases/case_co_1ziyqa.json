@@ -1,9 +1,9 @@
 {
   "id": "case_co_1ziyqa",
-  "title": "CO",
+  "title": "PTF01 – Occluded bone",
   "difficulty": "intermediate",
-  "description": "",
-  "findings": "",
+  "description": "38-year-old with a gradual, right-sided dull hearing loss over three years, worse after her second pregnancy. Examine both ears before the hearing test and decide which transducer you will use.",
+  "findings": "Right: ear canal clear; tympanic membrane intact with normal landmarks. A possible reddish blush behind the TM (Schwartze sign) – consider otosclerosis. Left: partial wax, not occluding; TM partly visible and intact. Plan: supra-aural headphones rather than inserts because of the left-ear wax. Remember the occlusion effect when masking low-frequency bone conduction.",
   "leftImageId": "img_oqynka",
   "rightImageId": "img_wf6axv",
   "createdAt": "2026-12-07T23:38:18.001Z",
