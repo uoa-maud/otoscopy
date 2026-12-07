@@ -88,6 +88,16 @@
       ],
       "uploadedAt": "2026-12-07T23:05:01.977Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_oqynka",
+      "ear": "left",
+      "path": "data/library/left/img_oqynka.png",
+      "tags": [
+        "partially occluding wax"
+      ],
+      "uploadedAt": "2026-12-07T23:38:11.161Z",
+      "uploadedBy": "admin"
     }
   ]
 }
