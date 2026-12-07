@@ -88,6 +88,18 @@
       ],
       "uploadedAt": "2026-12-07T23:02:54.872Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_dl252h",
+      "ear": "left",
+      "path": "data/library/left/img_dl252h.png",
+      "tags": [
+        "erythema",
+        "mild",
+        "retraction"
+      ],
+      "uploadedAt": "2026-12-07T23:04:56.329Z",
+      "uploadedBy": "admin"
     }
   ]
 }
