@@ -64,32 +64,6 @@
       "uploadedBy": "admin"
     },
     {
-      "id": "img_kom5u7",
-      "ear": "left",
-      "path": "data/library/left/img_kom5u7.png",
-      "tags": [
-        "erythema",
-        "mild",
-        "retraction"
-      ],
-      "uploadedAt": "2026-12-07T23:02:49.234Z",
-      "uploadedBy": "admin"
-    },
-    {
-      "id": "img_f6gqid",
-      "ear": "right",
-      "path": "data/library/right/img_f6gqid.png",
-      "tags": [
-        "erythema",
-        "mild",
-        "non-occluding",
-        "retraction",
-        "pars scarring"
-      ],
-      "uploadedAt": "2026-12-07T23:02:54.872Z",
-      "uploadedBy": "admin"
-    },
-    {
       "id": "img_dl252h",
       "ear": "left",
       "path": "data/library/left/img_dl252h.png",
