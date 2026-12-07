@@ -109,6 +109,17 @@
       ],
       "uploadedAt": "2026-12-07T23:38:16.153Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_wcugda",
+      "ear": "left",
+      "path": "data/library/left/img_wcugda.png",
+      "tags": [
+        "ome",
+        "partial wax"
+      ],
+      "uploadedAt": "2026-12-07T23:50:44.339Z",
+      "uploadedBy": "admin"
     }
   ]
 }
