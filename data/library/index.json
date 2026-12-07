@@ -98,6 +98,17 @@
       ],
       "uploadedAt": "2026-12-07T23:38:11.161Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_wf6axv",
+      "ear": "right",
+      "path": "data/library/right/img_wf6axv.png",
+      "tags": [
+        "normal",
+        "?schwartz"
+      ],
+      "uploadedAt": "2026-12-07T23:38:16.153Z",
+      "uploadedBy": "admin"
     }
   ]
 }
