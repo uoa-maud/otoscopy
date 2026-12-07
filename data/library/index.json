@@ -100,6 +100,20 @@
       ],
       "uploadedAt": "2026-12-07T23:04:56.329Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_lw1osn",
+      "ear": "right",
+      "path": "data/library/right/img_lw1osn.png",
+      "tags": [
+        "erythema",
+        "mild",
+        "non-occluding",
+        "retraction",
+        "pars scarring"
+      ],
+      "uploadedAt": "2026-12-07T23:05:01.977Z",
+      "uploadedBy": "admin"
     }
   ]
 }
