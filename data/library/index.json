@@ -51,6 +51,17 @@
       ],
       "uploadedAt": "2026-12-07T22:56:51.773Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_ar1a2i",
+      "ear": "right",
+      "path": "data/library/right/img_ar1a2i.png",
+      "tags": [
+        "chl",
+        "ome"
+      ],
+      "uploadedAt": "2026-12-07T22:56:56.915Z",
+      "uploadedBy": "admin"
     }
   ]
 }
