@@ -120,6 +120,16 @@
       ],
       "uploadedAt": "2026-12-07T23:50:44.339Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_mp99af",
+      "ear": "right",
+      "path": "data/library/right/img_mp99af.png",
+      "tags": [
+        "perforation"
+      ],
+      "uploadedAt": "2026-12-07T23:50:50.365Z",
+      "uploadedBy": "admin"
     }
   ]
 }
