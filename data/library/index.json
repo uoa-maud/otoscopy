@@ -150,6 +150,16 @@
       ],
       "uploadedAt": "2026-12-08T05:24:28.727Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_f97e33",
+      "ear": "right",
+      "path": "data/library/right/img_f97e33.png",
+      "tags": [
+        "schwatze"
+      ],
+      "uploadedAt": "2026-12-08T05:47:46.486Z",
+      "uploadedBy": "admin"
     }
   ]
 }
