@@ -130,6 +130,16 @@
       ],
       "uploadedAt": "2026-12-07T23:50:50.365Z",
       "uploadedBy": "admin"
+    },
+    {
+      "id": "img_hzql95",
+      "ear": "right",
+      "path": "data/library/right/img_hzql95.jpg",
+      "tags": [
+        "tympanosclerosis"
+      ],
+      "uploadedAt": "2026-12-08T04:42:41.448Z",
+      "uploadedBy": "admin"
     }
   ]
 }
