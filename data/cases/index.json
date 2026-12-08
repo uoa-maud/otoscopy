@@ -39,6 +39,11 @@
       "id": "case_ptf-02-nowhere-to-hide_kmnhs9",
       "title": "PTF case 2 – Tevita, 61",
       "difficulty": "intermediate"
+    },
+    {
+      "id": "case_ptf-case-6-joan-81_gowpoc",
+      "title": "PTF case 6 – Joan, 81",
+      "difficulty": "beginner"
     }
   ]
 }
