@@ -54,6 +54,26 @@
       "id": "case_ptf-case-8-hemi-45_th3b04",
       "title": "PTF case 8 – Hemi, 45",
       "difficulty": "beginner"
+    },
+    {
+      "id": "case_ptf-case-3-barry-69_ptdnsr",
+      "title": "PTF case 3 – Barry, 69",
+      "difficulty": "beginner"
+    },
+    {
+      "id": "case_ptf-case-4-sandra-52_3dpwoe",
+      "title": "PTF case 4 – Sandra, 52",
+      "difficulty": "beginner"
+    },
+    {
+      "id": "case_ptf-case-5-mei-54_qbqxh9",
+      "title": "PTF case 5 – Mei, 54",
+      "difficulty": "beginner"
+    },
+    {
+      "id": "case_ptf-case-9-ruby-4_46av63",
+      "title": "PTF case 9 – Ruby, 4",
+      "difficulty": "intermediate"
     }
   ]
 }
